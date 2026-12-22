@@ -1,68 +1,63 @@
 # 代码实现
 
-这里是各章节数据结构与算法的**手写实现**，与 [`notes/`](../notes/) 的章节编号一一对应。
+各章节数据结构的手写实现，与 [`notes/`](../notes/) 的分节编号对应。
 
 ## 目录
 
 ```text
 code/
+├── README.md
 └── cpp/
-    └── ch02-linear-list/          # 第 2 章：线性表
-        ├── seq_list.cpp           # 顺序表（动态数组）
-        └── singly_linked_list.cpp # 单链表（带头结点）
+    ├── linked list.cpp                 # 单链表（带头结点，练习中）
+    └── ch02-linear-list/
+        └── sequence list.cpp           # 顺序表（动态数组，含 main 测试）
 ```
 
 ## 编译与运行
 
-每份 `.cpp` 都是**自包含**的，结构定义 + 测试用例 + `main()` 在同一个文件里。
+### 顺序表 — `sequence list.cpp`
 
 ```bash
-# 1. 进入对应章节目录
 cd code/cpp/ch02-linear-list
 
-# 2. 编译（学习阶段建议一直开 -Wall -Wextra）
-g++ -std=c++17 -Wall -Wextra -O2 -o seq_list seq_list.cpp
+g++ -std=c++17 -Wall -Wextra -O2 -o test "sequence list.cpp"
 
-# 3. 运行
-./seq_list                 # Linux / macOS / Git Bash
-.\seq_list.exe             # Windows PowerShell / cmd
+./test                # Linux / macOS / Git Bash
+.\test.exe            # Windows PowerShell / cmd
 ```
 
-想要附带调试信息，把 `-O2` 换成 `-g`，再用 gdb 调试：
+`main` 里是自测：插入、删除、查找、扩容、非法位置等 19 项检查。
+
+### 单链表 — `linked list.cpp`
+
+目前只有实现（初始化、插入、删除、头插法/尾插法建立），还没有 `main`：
 
 ```bash
-g++ -std=c++17 -g -Wall -Wextra -o seq_list seq_list.cpp
-gdb ./seq_list
+cd code/cpp
+g++ -std=c++17 -Wall -Wextra -c "linked list.cpp"
 ```
+
+> 文件名里带空格，命令行一定要加引号。
 
 ## 约定
 
 | 项目 | 约定 |
 | --- | --- |
 | 语言标准 | C++17（`-std=c++17`） |
-| 一个文件 | 只放一个数据结构或一类算法，自带 `main()` |
-| 命名 | 文件名小写下划线：`seq_list.cpp`、`dijkstra.cpp` |
-| 异常 | 越界、空表等非法操作抛 `std::out_of_range`，不要静默返回错误值 |
-| 内存 | 动态申请的内存优先用 `new`/`delete` 配对管理，并观察析构函数是否泄漏 |
-| 注释 | 只写「为什么」和「易错点」，不写「这行在赋值」这种废话 |
+| 一个文件 | 只放一个数据结构，自带 `main` 测试（或先用 `-c` 编译） |
+| 内存 | `new` / `delete` 配对；`new[]` 必须配 `delete[]` |
+| 越界 | 插入、删除、查找前检查位序是否合法 |
+| 提交前 | `-Wall -Wextra` 下零警告，正常路径和边界都测过 |
 
-## 新增一章的步骤
+## 新增一章
 
 ```bash
-# 1. 建目录（编号与 notes 对应）
 mkdir code/cpp/ch03-stack-queue
 
-# 2. 新建 .cpp，写完自测
+# 新建 .cpp，写完自测
 g++ -std=c++17 -Wall -Wextra -O2 -o test code/cpp/ch03-stack-queue/stack.cpp
-./test
 
-# 3. 更新根 README 的「代码索引」表格，然后提交
-git add . && git commit -m "code: 新增顺序栈实现"
+# 更新根 README 的「代码索引」后提交
+git add .
+git commit -m "code: 新增顺序栈实现"
 ```
-
-## 检查清单（提交前过一遍）
-
-- [ ] `-Wall -Wextra` 下零警告
-- [ ] 正常路径和边界情况（空表、单元素、越界）都测过
-- [ ] 没有把 `.exe`、`build/` 之类的产物加进 Git（`.gitignore` 已处理）
-- [ ] 根 README 的索引表已同步更新
