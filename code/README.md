@@ -2,42 +2,41 @@
 
 各章节数据结构的手写实现，与 [`notes/`](../notes/) 的分节编号对应。
 
-## 目录
+## 从哪里开始读
 
-```text
-code/
-├── README.md
-└── cpp/
-    ├── linked list.cpp                 # 单链表（带头结点，练习中）
-    └── ch02-linear-list/
-        └── sequence list.cpp           # 顺序表（动态数组，含 main 测试）
-```
+三个文件都可以独立运行。先看文件末尾的 `main`，再回到上面找它调用的函数。`check` 只检查结果，可以先跳过计数部分。
+
+| 对应笔记 | 源码 | 跟着 10、16、27 做一次练习 |
+| --- | --- | --- |
+| 2.2.1–2.2.2.2 | [顺序表](<cpp/ch02-linear-list/sequence list.cpp>) | 在 10 和 27 中插入 16。为什么从右向左搬？删除时又为什么反过来？ |
+| 2.3.1–2.3.2.3 | [单链表](<cpp/ch02-linked list/linked list.cpp>) | 画出头插、尾插的结果。跟踪 `Reverse` 中的 `next`，看剩下的结点是怎么保住的。 |
+| 2.3.3 | [双链表](cpp/ch02-double_linked_list/double_linked_list.cpp) | 插入 16 时画四条箭头，删除后检查 27 的 `prior` 是否重新指向 10。 |
+
+数据从第 1 位开始数。顺序表第 1 位对应数组下标 0，链表第 0 位留给头结点。链表的 `GetElem` 返回结点地址，顺序表的 `GetElem(i, value)` 用引用传回值。先检查操作是否成功，再读结果。
 
 ## 编译与运行
 
-### 顺序表 — `sequence list.cpp`
+在项目根目录用 PowerShell 执行。每个文件都有自己的 `main`，请分别编译。
 
-```bash
-cd code/cpp/ch02-linear-list
+```powershell
+g++ -std=c++17 -Wall -Wextra -O2 "code/cpp/ch02-linear-list/sequence list.cpp" -o seq.exe
+.\seq.exe
 
-g++ -std=c++17 -Wall -Wextra -O2 -o test "sequence list.cpp"
+g++ -std=c++17 -Wall -Wextra -O2 "code/cpp/ch02-linked list/linked list.cpp" -o single.exe
+.\single.exe
 
-./test                # Linux / macOS / Git Bash
-.\test.exe            # Windows PowerShell / cmd
+g++ -std=c++17 -Wall -Wextra -O2 "code/cpp/ch02-double_linked_list/double_linked_list.cpp" -o double.exe
+.\double.exe
 ```
 
-`main` 里是自测：插入、删除、查找、扩容、非法位置等 19 项检查。
+预期分别通过 19、17、15 项检查，末行均有 `0 failed`。
 
-### 单链表 — `linked list.cpp`
+想自己试试单链表？运行 `.\single.exe input`，输入一串整数，以 `9999` 结束。程序先打印尾插建表的结果，再打印原地逆置的结果。例如输入 `10 16 27 9999`，会看到以下两行。
 
-目前只有实现（初始化、插入、删除、头插法/尾插法建立），还没有 `main`：
-
-```bash
-cd code/cpp
-g++ -std=c++17 -Wall -Wextra -c "linked list.cpp"
+```text
+10 -> 16 -> 27 -> NULL
+27 -> 16 -> 10 -> NULL
 ```
-
-> 文件名里带空格，命令行一定要加引号。
 
 ## 约定
 
